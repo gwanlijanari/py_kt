@@ -19,10 +19,11 @@ def post_create(
     current_user: User = Depends(get_current_user),
 ):
   post = post_service.create_post(db, data, current_user.id)
-  task = notify_new_post.delay(current_user.email, post.id)
+  # task = notify_new_post.delay(current_user.email, post.id)
+  task_id = "task_id"
 
   return PostResponse(
-      id=post.id, content=post.content, user_id=post.user_id, task_id=task.id
+      id=post.id, content=post.content, user_id=post.user_id, task_id=task_id
   )
 
 
