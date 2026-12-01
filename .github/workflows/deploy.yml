@@ -36,7 +36,7 @@ jobs:
         run: npm install -g @railway/cli
 
       - name: Deploy to Railway
-        run: railway up --service=try_jwt_auth
+        run: railway up --service=py_kt
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
 
