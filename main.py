@@ -40,3 +40,4 @@ def moderate_page(current_user: User = Depends(require_role(UserRole.ADMIN, User
         "message": "Страница модератора",
         "user_email": current_user.email    
     }
+    
