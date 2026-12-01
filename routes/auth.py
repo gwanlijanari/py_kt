@@ -30,10 +30,9 @@ def register(data: UserRegister, session: Session = Depends(get_session)):
     session.add(user)
     session.commit()
     
-    # task = send_welcome_email.delay(user.email)
-    task_id = "task_id"
+    task = send_welcome_email.delay(user.email)
 
-    return { "id": user.id, "email": user.email, "task_id": task_id }
+    return { "id": user.id, "email": user.email, "task_id": task.id }
 
 
 @router.post("/login")
